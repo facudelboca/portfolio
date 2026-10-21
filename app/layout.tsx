@@ -9,8 +9,8 @@ const _inter = Inter({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Portfolio — Facundo Del Boca",
-  description: "Portfolio personal de Facundo Del Boca",
+  title: "Facundo Del Boca — Full Stack Developer",
+  description: "Portfolio personal de Facundo Del Boca, Desarrollador Full Stack con experiencia en Java (Spring Boot), React y Node.js.",
   generator: "next.js",
 }
 

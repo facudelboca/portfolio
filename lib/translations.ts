@@ -66,11 +66,11 @@ export const translations = {
     },
     hero: {
       greeting: "Facundo Del Boca",
-      role: "Desarrollador Backend",
-      bio: "Especializado en el diseño y desarrollo de APIs robustas, arquitecturas escalables y soluciones de software utilizando Java (Spring Boot) y Node.js.",
+      role: "Desarrollador Full Stack",
+      bio: "Especializado en el desarrollo de aplicaciones completas, APIs robustas y arquitecturas escalables utilizando Java (Spring Boot), React y Node.js.",
       viewProjects: "Ver Proyectos",
       contactMe: "Contactar Ahora",
-      cvUrl: "/CV_Facundo_Del_Boca_Backend_Developer.pdf",
+      cvUrl: "/CV_Facundo_Del_Boca_Dev_ES.pdf",
       cvTitle: "Descargar CV (Español)",
     },
     about: {
@@ -292,11 +292,11 @@ export const translations = {
     },
     hero: {
       greeting: "Facundo Del Boca",
-      role: "Backend Developer",
-      bio: "Specialized in designing and building robust APIs, scalable architectures, and software solutions using Java (Spring Boot) and Node.js.",
+      role: "Full Stack Developer",
+      bio: "Specialized in building full-stack web applications, robust APIs, and scalable architectures using Java (Spring Boot), React, and Node.js.",
       viewProjects: "View Projects",
       contactMe: "Contact Me",
-      cvUrl: "/CV_Facundo_Del_Boca_Backend_Developer_English.pdf",
+      cvUrl: "/CV_Facundo_Del_Boca_Dev_EN.pdf",
       cvTitle: "Download Resume (English)",
     },
     about: {
