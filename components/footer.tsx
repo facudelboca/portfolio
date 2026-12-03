@@ -11,8 +11,8 @@ export function Footer() {
     <footer className="border-t border-border/60 bg-card/40 backdrop-blur-sm">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-sm text-muted-foreground">
-            <span className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-accent/15 border border-accent/30 text-accent text-xs font-bold">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-center sm:text-left text-sm text-muted-foreground">
+            <span className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-accent/15 border border-accent/30 text-accent text-xs font-bold shrink-0">
               FD
             </span>
             <span>

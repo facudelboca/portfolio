@@ -35,13 +35,13 @@ export function About() {
           </Card>
 
           {/* Quick Highlights Grid */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
             {t.about.highlights.map((item, index) => {
               const Icon = highlightIcons[index] || Layers
               return (
                 <Card
                   key={item.label}
-                  className="group p-5 rounded-2xl border border-border/70 bg-card/85 backdrop-blur-sm text-card-foreground flex flex-col justify-between gap-3 transition-all duration-300 hover:border-accent/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/5"
+                  className="group p-4 sm:p-5 rounded-2xl border border-border/70 bg-card/85 backdrop-blur-sm text-card-foreground flex flex-col justify-between gap-3 transition-all duration-300 hover:border-accent/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/5"
                 >
                   <div className="p-2.5 rounded-xl bg-accent/10 border border-accent/20 text-accent self-start transition-colors group-hover:bg-accent group-hover:text-white">
                     <Icon className="h-5 w-5" />

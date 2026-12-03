@@ -27,7 +27,7 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center text-center lg:text-left">
           {/* Left Column: Text & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start order-2 lg:order-1">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground mb-3 tracking-tight leading-[1.08]">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-foreground mb-3 tracking-tight leading-[1.08]">
               {t.hero.greeting}
             </h1>
             <p className="text-2xl sm:text-3xl text-accent mb-5 font-semibold tracking-tight">
@@ -41,7 +41,7 @@ export function Hero() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8 w-full">
               <Button
                 size="lg"
-                className="rounded-xl bg-accent hover:bg-accent/90 text-white font-semibold px-7 py-6 text-base shadow-lg shadow-accent/20 transition-all duration-200 hover:-translate-y-0.5"
+                className="rounded-xl bg-accent hover:bg-accent/90 text-white font-semibold px-5 sm:px-7 py-5 sm:py-6 text-sm sm:text-base shadow-lg shadow-accent/20 transition-all duration-200 hover:-translate-y-0.5"
                 asChild
               >
                 <a
@@ -56,7 +56,7 @@ export function Hero() {
               <Button
                 size="lg"
                 variant="outline"
-                className="rounded-xl border border-accent/40 bg-accent/10 hover:bg-accent hover:border-accent text-accent hover:text-white font-semibold px-7 py-6 text-base transition-all duration-200 hover:-translate-y-0.5"
+                className="rounded-xl border border-accent/40 bg-accent/10 hover:bg-accent hover:border-accent text-accent hover:text-white font-semibold px-5 sm:px-7 py-5 sm:py-6 text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5"
                 asChild
               >
                 <a
@@ -74,7 +74,7 @@ export function Hero() {
               <Button
                 size="lg"
                 variant="outline"
-                className="rounded-xl border border-border/80 hover:border-accent hover:bg-card text-foreground hover:text-accent font-semibold px-6 py-6 text-base bg-card/50 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5"
+                className="rounded-xl border border-border/80 hover:border-accent hover:bg-card text-foreground hover:text-accent font-semibold px-5 sm:px-6 py-5 sm:py-6 text-sm sm:text-base bg-card/50 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5"
                 asChild
               >
                 <a

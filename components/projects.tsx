@@ -29,7 +29,7 @@ type FilterType = "all" | ProjectType
 
 function IaewArchitecturePreview() {
   return (
-    <div className="relative w-full h-full bg-[#090d16] overflow-hidden flex flex-col justify-between p-4 sm:p-5 select-none">
+    <div className="relative w-full h-full bg-[#090d16] overflow-hidden flex flex-col justify-between px-3.5 py-3.5 sm:p-5 select-none">
       {/* Subtle architectural dot grid & accent glow */}
       <div
         aria-hidden="true"
@@ -41,18 +41,18 @@ function IaewArchitecturePreview() {
       />
 
       {/* Top micro header */}
-      <div className="relative z-10 flex items-center gap-2 text-[10px] sm:text-[11px] font-mono text-muted-foreground">
-        <span className="h-2 w-2 rounded-full bg-emerald-400" />
-        <span className="text-foreground/80 font-semibold">tpi-iaew-turnos</span>
+      <div className="relative z-10 flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-mono text-muted-foreground pr-24">
+        <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
+        <span className="text-foreground/80 font-semibold truncate">tpi-iaew-turnos</span>
         <span className="text-muted-foreground/60">·</span>
-        <span>v1.0.0</span>
+        <span className="shrink-0">v1.0.0</span>
       </div>
 
       {/* Architecture Flow Diagram */}
-      <div className="relative z-10 grid grid-cols-11 items-center gap-1.5 sm:gap-2 my-auto py-2">
+      <div className="relative z-10 grid grid-cols-11 items-center gap-1 sm:gap-2 my-auto pt-4 pb-2 sm:py-2">
         {/* Left: Auth0 */}
         <div className="col-span-3 rounded-xl border border-border/70 bg-card/90 p-2 sm:p-2.5 shadow-md">
-          <div className="flex items-center gap-1.5 text-accent mb-1">
+          <div className="flex items-center gap-1 sm:gap-1.5 text-accent mb-1">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
             <span className="text-[10px] sm:text-xs font-semibold text-foreground truncate">Auth0</span>
           </div>
@@ -70,12 +70,12 @@ function IaewArchitecturePreview() {
 
         {/* Center: Core API */}
         <div className="col-span-3 rounded-xl border border-accent/60 bg-accent/12 p-2 sm:p-2.5 shadow-lg shadow-accent/10">
-          <div className="flex items-center gap-1.5 text-accent mb-1">
+          <div className="flex items-center gap-1 sm:gap-1.5 text-accent mb-1">
             <Server className="h-3.5 w-3.5 shrink-0" />
             <span className="text-[10px] sm:text-xs font-bold text-foreground truncate">Turnos API</span>
           </div>
           <p className="text-[9px] sm:text-[10px] font-mono text-accent/90 leading-tight">
-            ACID · Idempotency
+            ACID · Lock
           </p>
         </div>
 
@@ -88,15 +88,15 @@ function IaewArchitecturePreview() {
 
         {/* Right: Data & Async Stack */}
         <div className="col-span-3 flex flex-col gap-1.5">
-          <div className="rounded-lg border border-border/70 bg-card/90 px-2 py-1.5 flex items-center gap-1.5">
+          <div className="rounded-lg border border-border/70 bg-card/90 px-1.5 sm:px-2 py-1.5 flex items-center gap-1 sm:gap-1.5">
             <Database className="h-3 w-3 text-accent shrink-0" />
             <span className="text-[9px] sm:text-[10px] font-mono text-foreground/90 truncate">PostgreSQL</span>
           </div>
-          <div className="rounded-lg border border-border/70 bg-card/90 px-2 py-1.5 flex items-center gap-1.5">
+          <div className="rounded-lg border border-border/70 bg-card/90 px-1.5 sm:px-2 py-1.5 flex items-center gap-1 sm:gap-1.5">
             <Layers className="h-3 w-3 text-emerald-400 shrink-0" />
-            <span className="text-[9px] sm:text-[10px] font-mono text-foreground/90 truncate">RabbitMQ · DLQ</span>
+            <span className="text-[9px] sm:text-[10px] font-mono text-foreground/90 truncate">RabbitMQ</span>
           </div>
-          <div className="rounded-lg border border-border/70 bg-card/90 px-2 py-1.5 flex items-center gap-1.5">
+          <div className="rounded-lg border border-border/70 bg-card/90 px-1.5 sm:px-2 py-1.5 flex items-center gap-1 sm:gap-1.5">
             <Radio className="h-3 w-3 text-sky-400 shrink-0" />
             <span className="text-[9px] sm:text-[10px] font-mono text-foreground/90 truncate">WebSockets</span>
           </div>
@@ -104,10 +104,10 @@ function IaewArchitecturePreview() {
       </div>
 
       {/* Bottom micro telemetry strip */}
-      <div className="relative z-10 flex items-center justify-between text-[9px] sm:text-[10px] font-mono text-muted-foreground/85 border-t border-border/40 pt-2">
-        <span>Transactional Outbox</span>
-        <span className="hidden sm:inline">Docker · OpenAPI · Prometheus</span>
-        <span className="sm:hidden">Docker · OpenAPI</span>
+      <div className="relative z-10 flex items-center justify-between gap-2 text-[9px] sm:text-[10px] font-mono text-muted-foreground/85 border-t border-border/40 pt-2">
+        <span className="truncate">Transactional Outbox</span>
+        <span className="hidden sm:inline shrink-0">Docker · OpenAPI · Prometheus</span>
+        <span className="sm:hidden shrink-0">Docker · OpenAPI</span>
       </div>
     </div>
   )
@@ -297,8 +297,8 @@ export function Projects() {
                   {/* Project Preview Media */}
                   <div
                     className={`aspect-[1534/695] w-full overflow-hidden bg-card border-b border-border/60 relative ${
-                      hasGallery ? "cursor-pointer" : ""
-                    }`}
+                      project.visual === "iaew-architecture" ? "min-h-[220px] sm:min-h-0" : ""
+                    } ${hasGallery ? "cursor-pointer" : ""}`}
                     onClick={() => {
                       if (hasGallery && project.gallery) {
                         openGallery(project.gallery, project.title)
