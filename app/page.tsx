@@ -1,29 +1,27 @@
 import { Hero } from "@/components/hero"
 import { About } from "@/components/about"
 import { Experience } from "@/components/experience"
-import { Education } from "@/components/education"
-import { Certifications } from "@/components/certifications"
-import { Skills } from "@/components/skills"
 import { Projects } from "@/components/projects"
-import { Navigation } from "@/components/navigation"
-import { Languages } from "@/components/languages"
+import { Skills } from "@/components/skills"
+import { Education } from "@/components/education"
 import { Contact } from "@/components/contact"
+import { Footer } from "@/components/footer"
+import { Navigation } from "@/components/navigation"
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <Navigation />
-      <main>
+      <main className="flex-1">
         <Hero />
         <About />
         <Experience />
-        <Education />
-        <Certifications />
-        <Languages />
-        <Skills />
         <Projects />
+        <Skills />
+        <Education />
         <Contact />
       </main>
+      <Footer />
     </div>
   )
 }

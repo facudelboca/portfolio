@@ -5,14 +5,18 @@ export interface GalleryItem {
   description: string;
 }
 
+export type ProjectType = "professional" | "academic" | "personal";
+
 export interface ProjectData {
   title: string;
+  subtitle?: string;
   description: string;
   technologies: string[];
   githubUrl: string;
   liveUrl: string;
   image: string;
-  type: "professional" | "personal";
+  visual?: "iaew-architecture";
+  type: ProjectType;
   gallery?: GalleryItem[];
 }
 
@@ -46,6 +50,11 @@ export interface LanguageSkillData {
   certificate?: string;
 }
 
+export interface AboutHighlightData {
+  label: string;
+  value: string;
+}
+
 export interface SkillCategoryData {
   category: string;
   skills: string[];
@@ -57,7 +66,7 @@ export const translations = {
       home: "Inicio",
       about: "Sobre mí",
       experience: "Experiencia",
-      education: "Educación",
+      education: "Formación",
       certifications: "Certificados",
       languages: "Idiomas",
       skills: "Habilidades",
@@ -69,7 +78,8 @@ export const translations = {
       role: "Desarrollador Full Stack",
       bio: "Especializado en el desarrollo de aplicaciones completas, APIs robustas y arquitecturas escalables utilizando Java (Spring Boot), React y Node.js.",
       viewProjects: "Ver Proyectos",
-      contactMe: "Contactar Ahora",
+      contactMe: "Contacto",
+      downloadCv: "Descargar CV",
       cvUrl: "/CV_Facundo_Del_Boca_Dev_ES.pdf",
       cvTitle: "Descargar CV (Español)",
     },
@@ -77,6 +87,12 @@ export const translations = {
       title: "Sobre mí",
       p1: "Estudiante de último año de Ingeniería en Sistemas de Información (UTN FRC) con inglés avanzado (C1), actualmente en búsqueda activa de nuevas oportunidades laborales para aportar valor y seguir creciendo profesionalmente.",
       p2: "Cuento con experiencia en desarrollo backend y arquitecturas de microservicios, así como en proyectos Full Stack independientes, diseñando soluciones a medida desde el modelado de bases de datos hasta la integración de pasarelas de pago y logística.",
+      highlights: [
+        { label: "Formación", value: "UTN FRC · Promedio 8,48" },
+        { label: "Idioma", value: "Inglés C1 (Cambridge)" },
+        { label: "Especialidad", value: "Backend & Full Stack" },
+        { label: "Ubicación", value: "Córdoba, Argentina" },
+      ] as AboutHighlightData[],
     },
     experience: {
       title: "Experiencia",
@@ -85,7 +101,6 @@ export const translations = {
           title: "Desarrollador Backend",
           company: "Kenility",
           period: "Abril 2026 - Agosto 2026",
-          roleType: "Prácticas",
           description: [
             "Participé en el proceso de migración de un sistema monolítico hacia una arquitectura de microservicios, integrando un equipo enfocado en un servicio específico del dominio.",
             "Desarrollé y mantuve APIs REST, colaborando en la implementación de endpoints, resolución de bugs y tareas de refactorización.",
@@ -118,7 +133,9 @@ export const translations = {
       ] as ExperienceData[],
     },
     education: {
-      title: "Educación",
+      title: "Formación",
+      subtitle: "Educación universitaria, idiomas y certificaciones técnicas.",
+      academicTitle: "Educación",
       items: [
         {
           degree: "Ingeniería en Sistemas de Información",
@@ -182,14 +199,15 @@ export const translations = {
     },
     skills: {
       title: "Habilidades",
+      subtitle: "Tecnologías y herramientas con las que diseño, desarrollo y despliego aplicaciones.",
       categories: [
         {
           category: "Backend & Bases de Datos",
-          skills: ["Java", "Spring Boot", "Node.js", "APIs RESTful", "MySQL", "PostgreSQL", "Cloud Firestore (NoSQL)", "Firebase"],
+          skills: ["Java", "Spring Boot", "Node.js", "APIs RESTful", "WebSockets", "RabbitMQ", "Auth0", "PostgreSQL", "MySQL", "Prisma ORM", "Cloud Firestore (NoSQL)", "Firebase"],
         },
         {
           category: "Frontend",
-          skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5 / CSS3", "Tailwind CSS", "Bootstrap"],
+          skills: ["React", "Next.js", "TypeScript", "JavaScript", "Vite", "Tailwind CSS", "HTML5 / CSS3", "Bootstrap"],
         },
         {
           category: "DevOps & Cloud",
@@ -199,11 +217,18 @@ export const translations = {
     },
     projects: {
       title: "Proyectos",
-      realClient: "Proyecto Comercial",
-      personalProject: "Proyecto Personal",
+      subtitle: "Una selección de soluciones comerciales, proyectos universitarios de ingeniería y desarrollos personales.",
+      realClient: "Comercial",
+      academicProject: "Académico",
+      personalProject: "Personal",
+      filterAll: "Todos",
+      filterProfessional: "Comerciales",
+      filterAcademic: "Académicos",
+      filterPersonal: "Personales",
       code: "Código",
       demo: "Ver demo",
-      viewMore: "Ver más",
+      viewMore: "Ver capturas",
+      galleryPhotos: "capturas",
       viewMoreGithub: "Ver más en GitHub",
       closeGallery: "Cerrar galería",
       prevImage: "Imagen anterior",
@@ -211,6 +236,7 @@ export const translations = {
       items: [
         {
           title: "Sistema de compras",
+          subtitle: "De Novo S.A.S · Sistema interno",
           description:
             "Sistema web para una constructora que optimiza la cadena de suministros mediante el control de pedidos, digitalización de remitos y automatización de alertas por correo para agilizar el flujo de trabajo.",
           technologies: ["Spring Boot (Java)", "React", "TailwindCSS", "MySQL", "Git", "Railway"],
@@ -228,6 +254,7 @@ export const translations = {
         },
         {
           title: "SHIM E-commerce",
+          subtitle: "Cliente Freelance · Producción",
           description:
             "E-commerce para indumentaria médica con catálogo de variantes, personalización de bordados y cotización automática de logística. Incluye checkout seguro y un panel administrativo con analíticas en tiempo real.",
           technologies: ["React", "Node.js", "Cloud Firestore (NoSQL)", "Firebase", "Vite", "Git", "Cloudflare"],
@@ -237,7 +264,31 @@ export const translations = {
           type: "professional",
         },
         {
+          title: "Labora",
+          subtitle: "Proyecto Final · UTN FRC",
+          description:
+            "PWA para descubrir, evaluar y reservar espacios de trabajo remoto y estudio. Incluye mapa interactivo con geolocalización y rutas, medición de calidad de Wi-Fi, gestión de reservas y pagos, chat directo en tiempo real y panel de administración.",
+          technologies: ["React", "Vite", "Tailwind CSS", "PWA", "MapLibre GL", "WebSockets", "Node.js", "Vercel"],
+          githubUrl: "",
+          liveUrl: "https://uselabora.vercel.app/",
+          image: "/p-labora.jpg",
+          type: "academic",
+        },
+        {
+          title: "Sistema de Turnos de Salud",
+          subtitle: "Integración de Aplicaciones Web (IAEW) · UTN FRC",
+          description:
+            "Backend resiliente para reserva de turnos médicos con transacciones ACID y bloqueo pesimista, idempotencia, mensajería asincrónica con RabbitMQ (Outbox + DLQ), agenda en vivo por WebSockets, seguridad OAuth2 con Auth0 y observabilidad en Prometheus y Grafana.",
+          technologies: ["Node.js (Express)", "PostgreSQL", "RabbitMQ", "WebSockets", "Auth0", "Docker", "Prometheus", "Grafana"],
+          githubUrl: "https://github.com/facudelboca/tpi-iaew-turnos",
+          liveUrl: "",
+          image: "",
+          visual: "iaew-architecture",
+          type: "academic",
+        },
+        {
           title: "Planificador de menús",
+          subtitle: "Aplicación Web Full Stack",
           description:
             "Planificador de menú semanal y lista de compras inteligente. Permite diseñar planes de alimentación, consolidar ingredientes automáticamente mediante equivalencias de unidades y previsualizar e importar recetas internacionales traducidas al español en tiempo real.",
           technologies: ["React", "Node.js (Express)", "PostgreSQL", "Prisma ORM", "Vercel", "Git"],
@@ -248,6 +299,7 @@ export const translations = {
         },
         {
           title: "Gestor de gastos",
+          subtitle: "Aplicación de Finanzas Personales",
           description:
             "Aplicación de finanzas personales que registra, edita y categoriza transacciones en tiempo real. Cuenta con gráficos interactivos y un dashboard dinámico para el análisis visual del balance financiero.",
           technologies: ["Spring Boot (Java)", "PostgreSQL", "React", "Docker", "Git"],
@@ -276,6 +328,11 @@ export const translations = {
       emailCardSubtitle: "Puedes copiar mi dirección de email aquí abajo con un solo clic:",
       copy: "Copiar",
       copied: "¡Copiado!",
+      sendEmail: "Enviar correo",
+    },
+    footer: {
+      rights: "Todos los derechos reservados.",
+      backToTop: "Volver arriba",
     },
   },
   en: {
@@ -295,7 +352,8 @@ export const translations = {
       role: "Full Stack Developer",
       bio: "Specialized in building full-stack web applications, robust APIs, and scalable architectures using Java (Spring Boot), React, and Node.js.",
       viewProjects: "View Projects",
-      contactMe: "Contact Me",
+      contactMe: "Contact",
+      downloadCv: "Download CV",
       cvUrl: "/CV_Facundo_Del_Boca_Dev_EN.pdf",
       cvTitle: "Download Resume (English)",
     },
@@ -303,6 +361,12 @@ export const translations = {
       title: "About Me",
       p1: "Final-year Information Systems Engineering student at Universidad Tecnológica Nacional (UTN FRC) with advanced English proficiency (C1), currently actively seeking new professional opportunities to contribute value and continue growing as a developer.",
       p2: "I have experience in backend development and microservices architectures, as well as independent Full Stack projects where I designed custom solutions ranging from database modeling to payment gateway and logistics integrations.",
+      highlights: [
+        { label: "Degree", value: "UTN FRC · GPA 8.48 / 10" },
+        { label: "Language", value: "English C1 (Cambridge)" },
+        { label: "Focus", value: "Backend & Full Stack" },
+        { label: "Location", value: "Córdoba, Argentina" },
+      ] as AboutHighlightData[],
     },
     experience: {
       title: "Experience",
@@ -310,8 +374,7 @@ export const translations = {
         {
           title: "Backend Developer",
           company: "Kenility",
-          period: "March 2026 - August 2026",
-          roleType: "Internship",
+          period: "April 2026 - August 2026",
           description: [
             "Contributed to migrating a legacy monolithic system into a microservices architecture within a dedicated domain service team.",
             "Developed and maintained RESTful APIs, implementing new endpoints, resolving bugs, and performing code refactoring.",
@@ -333,7 +396,7 @@ export const translations = {
         },
         {
           title: "Full Stack Developer",
-          company: "Grupo Denovo",
+          company: "De Novo S.A.S",
           period: "August 2025 - February 2026",
           description: [
             "Purchasing & Supply Chain System: Designed and built an internal end-to-end management system from scratch. Developed a robust and secure RESTful API backend using Java and Spring Boot for purchase orders and delivery tracking.",
@@ -344,7 +407,9 @@ export const translations = {
       ] as ExperienceData[],
     },
     education: {
-      title: "Education",
+      title: "Education & Credentials",
+      subtitle: "University degree, language proficiency, and technical certifications.",
+      academicTitle: "Education",
       items: [
         {
           degree: "Information Systems Engineering",
@@ -408,14 +473,15 @@ export const translations = {
     },
     skills: {
       title: "Skills",
+      subtitle: "Technologies and tools I use to design, build, and deploy applications.",
       categories: [
         {
           category: "Backend & Databases",
-          skills: ["Java", "Spring Boot", "Node.js", "RESTful APIs", "MySQL", "PostgreSQL", "Cloud Firestore (NoSQL)", "Firebase"],
+          skills: ["Java", "Spring Boot", "Node.js", "RESTful APIs", "WebSockets", "RabbitMQ", "Auth0", "PostgreSQL", "MySQL", "Prisma ORM", "Cloud Firestore (NoSQL)", "Firebase"],
         },
         {
           category: "Frontend",
-          skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5 / CSS3", "Tailwind CSS", "Bootstrap"],
+          skills: ["React", "Next.js", "TypeScript", "JavaScript", "Vite", "Tailwind CSS", "HTML5 / CSS3", "Bootstrap"],
         },
         {
           category: "DevOps & Cloud",
@@ -425,11 +491,18 @@ export const translations = {
     },
     projects: {
       title: "Projects",
-      realClient: "Commercial Project",
-      personalProject: "Personal Project",
+      subtitle: "A curated selection of commercial solutions, engineering university projects, and personal builds.",
+      realClient: "Commercial",
+      academicProject: "Academic",
+      personalProject: "Personal",
+      filterAll: "All",
+      filterProfessional: "Commercial",
+      filterAcademic: "Academic",
+      filterPersonal: "Personal",
       code: "Code",
       demo: "Live Demo",
-      viewMore: "View Details",
+      viewMore: "View Screenshots",
+      galleryPhotos: "screenshots",
       viewMoreGithub: "View More on GitHub",
       closeGallery: "Close gallery",
       prevImage: "Previous image",
@@ -437,6 +510,7 @@ export const translations = {
       items: [
         {
           title: "Purchasing & Supply Chain System",
+          subtitle: "De Novo S.A.S · Internal Platform",
           description:
             "Web system for a construction firm that streamlines supply chains via order management, delivery note digitization, and automated email alerts to expedite workflows.",
           technologies: ["Spring Boot (Java)", "React", "TailwindCSS", "MySQL", "Git", "Railway"],
@@ -454,6 +528,7 @@ export const translations = {
         },
         {
           title: "SHIM Medical E-Commerce",
+          subtitle: "Freelance Client · Production",
           description:
             "Medical apparel e-commerce platform with variant catalog, custom embroidery options, and automated shipping calculations. Includes secure checkout and real-time analytics dashboard.",
           technologies: ["React", "Node.js", "Cloud Firestore (NoSQL)", "Firebase", "Vite", "Git", "Cloudflare"],
@@ -463,7 +538,31 @@ export const translations = {
           type: "professional",
         },
         {
+          title: "Labora",
+          subtitle: "Final Capstone Project · UTN FRC",
+          description:
+            "PWA for discovering, reviewing, and booking remote work and study spaces. Features an interactive geolocation map with routing, Wi-Fi speed and quality testing, booking and payment flows, real-time direct chat, and an admin moderation dashboard.",
+          technologies: ["React", "Vite", "Tailwind CSS", "PWA", "MapLibre GL", "WebSockets", "Node.js", "Vercel"],
+          githubUrl: "",
+          liveUrl: "https://uselabora.vercel.app/",
+          image: "/p-labora.jpg",
+          type: "academic",
+        },
+        {
+          title: "Healthcare Appointment System",
+          subtitle: "Web Application Integration (IAEW) · UTN FRC",
+          description:
+            "Resilient backend for medical appointment booking featuring ACID transactions with pessimistic locking, idempotency keys, asynchronous RabbitMQ messaging (Outbox + DLQ), live WebSocket schedule updates, Auth0 OAuth2 security, and Prometheus/Grafana observability.",
+          technologies: ["Node.js (Express)", "PostgreSQL", "RabbitMQ", "WebSockets", "Auth0", "Docker", "Prometheus", "Grafana"],
+          githubUrl: "https://github.com/facudelboca/tpi-iaew-turnos",
+          liveUrl: "",
+          image: "",
+          visual: "iaew-architecture",
+          type: "academic",
+        },
+        {
           title: "Smart Meal Planner",
+          subtitle: "Full Stack Web App",
           description:
             "Weekly meal planner and intelligent grocery list generator. Enables personalized meal planning, unit-converted ingredient aggregation, and real-time preview and translation of international recipes.",
           technologies: ["React", "Node.js (Express)", "PostgreSQL", "Prisma ORM", "Vercel", "Git"],
@@ -474,6 +573,7 @@ export const translations = {
         },
         {
           title: "Expense & Finance Manager",
+          subtitle: "Personal Finance App",
           description:
             "Personal finance application to record, edit, and categorize transactions in real-time. Features interactive charts and a dynamic dashboard for visual financial health analysis.",
           technologies: ["Spring Boot (Java)", "PostgreSQL", "React", "Docker", "Git"],
@@ -502,6 +602,11 @@ export const translations = {
       emailCardSubtitle: "You can copy my email address below with just one click:",
       copy: "Copy",
       copied: "Copied!",
+      sendEmail: "Send Email",
+    },
+    footer: {
+      rights: "All rights reserved.",
+      backToTop: "Back to top",
     },
   },
 };

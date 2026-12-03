@@ -1,38 +1,149 @@
 "use client"
 
 import { Card } from "@/components/ui/card"
-import { GraduationCap } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { GraduationCap, Languages as LanguagesIcon, Award, ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/context/language-context"
 
 export function Education() {
   const { t } = useLanguage()
 
   return (
-    <section id="education" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="container mx-auto max-w-4xl">
-        <div className="flex items-center gap-3 mb-8">
-          <GraduationCap className="h-8 w-8 text-accent" />
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">{t.education.title}</h2>
+    <section id="education" className="py-24 px-4 sm:px-6 lg:px-8 bg-muted/30">
+      <div className="container mx-auto max-w-6xl">
+        {/* Section Header */}
+        <div className="mb-12 max-w-xl">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="p-2.5 rounded-xl bg-accent/10 border border-accent/20 text-accent">
+              <GraduationCap className="h-6 w-6" />
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+              {t.education.title}
+            </h2>
+          </div>
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+            {t.education.subtitle}
+          </p>
         </div>
 
-        <div className="space-y-6">
-          {t.education.items.map((edu, index) => (
-            <Card key={index} className="p-6 sm:p-8 hover:shadow-lg transition-shadow border bg-card text-card-foreground">
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
-                <div>
-                  <h3 className="text-xl font-bold text-foreground">{edu.degree}</h3>
-                  <p className="text-lg text-muted-foreground">{edu.institution}</p>
-                </div>
-                <span className="text-sm font-medium text-muted-foreground whitespace-nowrap bg-muted px-2.5 py-1 rounded-md self-start sm:self-auto border">
-                  {edu.period}
-                </span>
-              </div>
+        {/* Top Row: Education + Languages */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+          {/* Academic Education */}
+          <div className="lg:col-span-7 flex flex-col gap-4">
+            <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              <GraduationCap className="h-4 w-4 text-accent" />
+              <span>{t.education.academicTitle}</span>
+            </div>
 
-              {edu.description && (
-                <p className="text-muted-foreground leading-relaxed">{edu.description}</p>
-              )}
-            </Card>
-          ))}
+            <div className="flex flex-col gap-4 flex-1">
+              {t.education.items.map((edu, index) => (
+                <Card
+                  key={index}
+                  className="p-6 rounded-2xl border border-border/70 bg-card/85 backdrop-blur-sm text-card-foreground transition-all duration-300 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
+                    <div>
+                      <h3 className="text-lg font-bold text-foreground tracking-tight">
+                        {edu.degree}
+                      </h3>
+                      <p className="text-sm sm:text-base text-muted-foreground mt-0.5">
+                        {edu.institution}
+                      </p>
+                    </div>
+                    <span className="text-xs font-medium text-muted-foreground whitespace-nowrap bg-secondary/60 px-2.5 py-1 rounded-lg self-start border border-border/70">
+                      {edu.period}
+                    </span>
+                  </div>
+
+                  {edu.description && (
+                    <p className="text-sm text-muted-foreground leading-relaxed mt-3 pt-3 border-t border-border/50">
+                      {edu.description}
+                    </p>
+                  )}
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Languages */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              <LanguagesIcon className="h-4 w-4 text-accent" />
+              <span>{t.languages.title}</span>
+            </div>
+
+            <div className="flex flex-col gap-4 flex-1">
+              {t.languages.items.map((language, index) => (
+                <Card
+                  key={index}
+                  className="p-6 rounded-2xl border border-border/70 bg-card/85 backdrop-blur-sm text-card-foreground flex flex-col justify-center transition-all duration-300 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5 flex-1"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-lg font-bold text-foreground tracking-tight">
+                      {language.name}
+                    </h3>
+                    <Badge
+                      variant="outline"
+                      className="text-xs border-accent/40 text-accent bg-accent/10 font-medium px-2.5 py-0.5 rounded-full"
+                    >
+                      {language.level}
+                    </Badge>
+                  </div>
+
+                  {language.certificate && (
+                    <p className="text-xs sm:text-sm text-muted-foreground mt-3 pt-3 border-t border-border/50">
+                      {language.certificate}
+                    </p>
+                  )}
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Row: Certifications */}
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            <Award className="h-4 w-4 text-accent" />
+            <span>{t.certifications.title}</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {t.certifications.items.map((cert, index) => (
+              <Card
+                key={index}
+                className="group p-5 rounded-2xl border border-border/70 bg-card/85 backdrop-blur-sm text-card-foreground flex flex-col justify-between gap-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-bold text-foreground tracking-tight text-pretty group-hover:text-accent transition-colors">
+                      {cert.name}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-1">{cert.issuer}</p>
+                  </div>
+                  <Badge
+                    variant="outline"
+                    className="shrink-0 bg-secondary/60 border-border/70 text-xs font-medium"
+                  >
+                    {cert.date}
+                  </Badge>
+                </div>
+
+                <Button
+                  variant="outline"
+                  size="sm"
+                  asChild
+                  className="w-full h-9 rounded-lg bg-card/60 border-border/80 hover:border-accent hover:bg-accent hover:text-white font-medium transition-all duration-200"
+                >
+                  <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
+                    <span>{t.certifications.viewCredential}</span>
+                    <ArrowUpRight className="ml-1.5 h-4 w-4" />
+                  </a>
+                </Button>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
     </section>

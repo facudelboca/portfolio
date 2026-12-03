@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Mail, Linkedin, Github, Copy, Check, MapPin, ExternalLink } from "lucide-react"
+import { Mail, Linkedin, Github, Copy, Check, MapPin, ArrowUpRight, Send } from "lucide-react"
 import { useLanguage } from "@/context/language-context"
 
 export function Contact() {
@@ -18,104 +18,132 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-      <div className="container mx-auto max-w-4xl">
+    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-background">
+      <div className="container mx-auto max-w-5xl">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">{t.contact.title}</h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+          <div className="inline-flex items-center justify-center p-2.5 rounded-xl bg-accent/10 border border-accent/20 text-accent mb-4">
+            <Mail className="h-6 w-6" />
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight mb-3">
+            {t.contact.title}
+          </h2>
+          <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
             {t.contact.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          {/* Info Card */}
-          <Card className="p-6 sm:p-8 flex flex-col justify-center border bg-card text-card-foreground gap-6">
-            <h3 className="text-xl font-bold text-foreground">{t.contact.socialCardTitle}</h3>
-            
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          {/* Social & Location Card */}
+          <Card className="p-6 sm:p-8 rounded-2xl flex flex-col justify-center border border-border/70 bg-card/85 backdrop-blur-sm text-card-foreground gap-6 transition-all duration-300 hover:border-accent/50 hover:shadow-xl hover:shadow-accent/5">
+            <h3 className="text-xl font-bold text-foreground tracking-tight">
+              {t.contact.socialCardTitle}
+            </h3>
+
             <div className="space-y-4">
               <div className="flex items-center gap-4 text-muted-foreground">
-                <div className="p-3 rounded-lg bg-primary/10 text-accent">
+                <div className="p-3 rounded-xl bg-accent/10 border border-accent/20 text-accent">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-foreground">{t.contact.locationLabel}</p>
-                  <p className="text-sm">{t.contact.locationValue}</p>
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    {t.contact.locationLabel}
+                  </p>
+                  <p className="text-sm sm:text-base font-medium text-foreground">
+                    {t.contact.locationValue}
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 text-muted-foreground">
-                <div className="p-3 rounded-lg bg-primary/10 text-accent">
+              <a
+                href="https://linkedin.com/in/facundodelboca"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-2 -mx-2 rounded-xl transition-colors hover:bg-muted/40"
+              >
+                <div className="p-3 rounded-xl bg-accent/10 border border-accent/20 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
                   <Linkedin className="h-5 w-5" />
                 </div>
-                <div>
-                  <p className="text-sm font-medium text-foreground">LinkedIn</p>
-                  <a
-                    href="https://linkedin.com/in/facundodelboca"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm hover:text-accent transition-colors flex items-center gap-1"
-                  >
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    LinkedIn
+                  </p>
+                  <p className="text-sm sm:text-base font-medium text-foreground group-hover:text-accent transition-colors flex items-center gap-1 truncate">
                     linkedin.com/in/facundodelboca
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                  </p>
                 </div>
-              </div>
+              </a>
 
-              <div className="flex items-center gap-4 text-muted-foreground">
-                <div className="p-3 rounded-lg bg-primary/10 text-accent">
+              <a
+                href="https://github.com/facudelboca"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-2 -mx-2 rounded-xl transition-colors hover:bg-muted/40"
+              >
+                <div className="p-3 rounded-xl bg-accent/10 border border-accent/20 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
                   <Github className="h-5 w-5" />
                 </div>
-                <div>
-                  <p className="text-sm font-medium text-foreground">GitHub</p>
-                  <a
-                    href="https://github.com/facudelboca"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm hover:text-accent transition-colors flex items-center gap-1"
-                  >
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    GitHub
+                  </p>
+                  <p className="text-sm sm:text-base font-medium text-foreground group-hover:text-accent transition-colors flex items-center gap-1 truncate">
                     github.com/facudelboca
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                  </p>
                 </div>
-              </div>
+              </a>
             </div>
           </Card>
 
-          {/* Copy Email Card */}
-          <Card className="p-6 sm:p-8 flex flex-col justify-center items-center text-center border bg-card text-card-foreground gap-6">
-            <div className="p-4 rounded-full bg-primary/10 text-accent">
-              <Mail className="h-10 w-10" />
+          {/* Direct Email Card */}
+          <Card className="p-6 sm:p-8 rounded-2xl flex flex-col justify-center items-center text-center border border-border/70 bg-card/85 backdrop-blur-sm text-card-foreground gap-5 transition-all duration-300 hover:border-accent/50 hover:shadow-xl hover:shadow-accent/5">
+            <div className="p-4 rounded-2xl bg-accent/10 border border-accent/20 text-accent">
+              <Mail className="h-8 w-8" />
             </div>
-            
+
             <div>
-              <h3 className="text-xl font-bold text-foreground mb-2">{t.contact.emailCardTitle}</h3>
-              <p className="text-sm text-muted-foreground max-w-xs mx-auto">
+              <h3 className="text-xl font-bold text-foreground tracking-tight mb-2">
+                {t.contact.emailCardTitle}
+              </h3>
+              <p className="text-sm text-muted-foreground max-w-xs mx-auto leading-relaxed">
                 {t.contact.emailCardSubtitle}
               </p>
             </div>
 
-            <div className="w-full flex flex-col sm:flex-row items-stretch gap-2 bg-muted p-2 rounded-lg border">
-              <div className="flex-1 flex items-center justify-center sm:justify-start px-3 py-2 text-sm font-mono text-foreground select-all">
+            <div className="w-full flex flex-col sm:flex-row items-stretch gap-2 bg-secondary/50 p-2 rounded-xl border border-border/70">
+              <div className="flex-1 flex items-center justify-center sm:justify-start px-3 py-2 text-sm font-mono text-foreground select-all truncate">
                 {email}
               </div>
-              <Button 
+              <Button
                 onClick={copyToClipboard}
-                className="font-semibold transition-all duration-200 cursor-pointer shadow-sm hover:scale-105"
-                variant={copied ? "default" : "secondary"}
+                className="rounded-lg font-semibold transition-all duration-200 cursor-pointer bg-accent hover:bg-accent/90 text-white shadow-sm"
               >
                 {copied ? (
                   <>
-                    <Check className="mr-2 h-4 w-4 text-green-400" />
+                    <Check className="mr-1.5 h-4 w-4" />
                     {t.contact.copied}
                   </>
                 ) : (
                   <>
-                    <Copy className="mr-2 h-4 w-4" />
+                    <Copy className="mr-1.5 h-4 w-4" />
                     {t.contact.copy}
                   </>
                 )}
               </Button>
             </div>
+
+            <Button
+              variant="outline"
+              size="sm"
+              asChild
+              className="w-full h-10 rounded-xl bg-card/60 border-border/80 hover:border-accent hover:bg-accent hover:text-white font-medium transition-all duration-200"
+            >
+              <a href={`mailto:${email}`}>
+                <Send className="mr-2 h-4 w-4" />
+                {t.contact.sendEmail}
+              </a>
+            </Button>
           </Card>
         </div>
       </div>

@@ -9,49 +9,67 @@ export function Experience() {
   const { t } = useLanguage()
 
   return (
-    <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-      <div className="container mx-auto max-w-3xl">
+    <section id="experience" className="py-24 px-4 sm:px-6 lg:px-8 bg-background">
+      <div className="container mx-auto max-w-5xl">
         <div className="flex items-center gap-3 mb-12">
-          <Briefcase className="h-8 w-8 text-accent" />
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">{t.experience.title}</h2>
+          <div className="p-2.5 rounded-xl bg-accent/10 border border-accent/20 text-accent">
+            <Briefcase className="h-6 w-6" />
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+            {t.experience.title}
+          </h2>
         </div>
 
-        <div className="relative border-l border-border ml-3 md:ml-6 pl-6 md:pl-10 space-y-12">
+        <div className="relative border-l border-border/80 ml-3 md:ml-5 pl-6 md:pl-10 space-y-8">
           {t.experience.items.map((exp, index) => (
             <div key={index} className="relative group">
-              {/* Timeline marker with Briefcase icon */}
-              <div className="absolute left-0 -translate-x-1/2 top-1.5 p-2 rounded-full bg-card border border-border group-hover:border-accent text-muted-foreground group-hover:text-accent transition-all duration-300 shadow-sm z-10">
-                <Briefcase className="h-4 w-4" />
+              {/* Timeline marker */}
+              <div className="absolute -left-[25px] md:-left-[41px] -translate-x-1/2 top-6 p-2 rounded-full bg-card border border-border/80 group-hover:border-accent group-hover:bg-accent/10 text-muted-foreground group-hover:text-accent transition-all duration-300 shadow-sm z-10">
+                <Briefcase className="h-3.5 w-3.5" />
               </div>
 
               {/* Card */}
-              <Card className="p-6 sm:p-8 hover:shadow-lg transition-all duration-300 border bg-card text-card-foreground">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+              <Card className="p-6 sm:p-7 rounded-2xl border border-border/70 bg-card/85 backdrop-blur-sm text-card-foreground transition-all duration-300 hover:border-accent/50 hover:shadow-xl hover:shadow-accent/5">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-4">
                   <div>
-                    <h3 className="text-xl font-bold text-foreground">{exp.title}</h3>
+                    <h3 className="text-xl font-bold text-foreground tracking-tight group-hover:text-accent transition-colors duration-200">
+                      {exp.title}
+                    </h3>
                     <div className="flex flex-wrap items-center gap-2 mt-1">
-                      <p className="text-lg text-muted-foreground">{exp.company}</p>
+                      <p className="text-base sm:text-lg font-medium text-muted-foreground">
+                        {exp.company}
+                      </p>
                       {exp.roleType && (
-                        <Badge variant="outline" className="text-xs border-accent/40 text-accent bg-accent/10 font-medium px-2 py-0.5">
+                        <Badge
+                          variant="outline"
+                          className="text-xs border-accent/40 text-accent bg-accent/10 font-medium px-2.5 py-0.5 rounded-full"
+                        >
                           {exp.roleType}
                         </Badge>
                       )}
                     </div>
                   </div>
-                  <span className="text-sm font-medium text-muted-foreground whitespace-nowrap bg-muted px-2.5 py-1 rounded-md self-start sm:self-auto border">
+                  <span className="text-xs sm:text-sm font-medium text-muted-foreground whitespace-nowrap bg-secondary/60 px-3 py-1 rounded-lg self-start sm:self-auto border border-border/70">
                     {exp.period}
                   </span>
                 </div>
 
-                <ul className="list-disc list-outside ml-5 text-muted-foreground leading-relaxed mb-6 space-y-2">
+                <ul className="space-y-2 text-muted-foreground text-sm sm:text-[15px] leading-relaxed mb-5">
                   {exp.description.map((desc, i) => (
-                    <li key={i}>{desc}</li>
+                    <li key={i} className="flex gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent/80 shrink-0" />
+                      <span>{desc}</span>
+                    </li>
                   ))}
                 </ul>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {exp.technologies.map((tech) => (
-                    <Badge key={tech} variant="secondary" className="text-xs">
+                    <Badge
+                      key={tech}
+                      variant="secondary"
+                      className="text-xs font-medium px-2.5 py-0.5 rounded-md bg-secondary/50 border border-border/60 text-foreground/85 transition-colors hover:border-accent/50 hover:text-foreground"
+                    >
                       {tech}
                     </Badge>
                   ))}
