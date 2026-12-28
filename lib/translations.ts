@@ -75,7 +75,12 @@ export const translations = {
     },
     hero: {
       greeting: "Facundo Del Boca",
-      role: "Desarrollador Full Stack",
+      role: "Ingeniero en Sistemas",
+      rotatingRoles: [
+        "Desarrollador Full Stack",
+        "Arquitecturas Backend",
+        "APIs & Microservicios",
+      ],
       bio: "Especializado en el desarrollo de aplicaciones completas, APIs robustas y arquitecturas escalables utilizando Java (Spring Boot), React y Node.js.",
       viewProjects: "Ver Proyectos",
       contactMe: "Contacto",
@@ -84,17 +89,21 @@ export const translations = {
       cvTitle: "Descargar CV (Español)",
     },
     about: {
+      eyebrow: "Perfil",
       title: "Sobre mí",
-      p1: "Estudiante de último año de Ingeniería en Sistemas de Información (UTN FRC) con inglés avanzado (C1), actualmente en búsqueda activa de nuevas oportunidades laborales para aportar valor y seguir creciendo profesionalmente.",
+      p1: "Ingeniero en Sistemas de Información (UTN FRC) con inglés avanzado (C1), actualmente en búsqueda activa de nuevas oportunidades laborales para aportar valor y seguir creciendo profesionalmente.",
       p2: "Cuento con experiencia en desarrollo backend y arquitecturas de microservicios, así como en proyectos Full Stack independientes, diseñando soluciones a medida desde el modelado de bases de datos hasta la integración de pasarelas de pago y logística.",
+      gpaPrefix: "Ing. en Sistemas · ",
+      gpaSuffix: "",
       highlights: [
-        { label: "Formación", value: "UTN FRC · Promedio 8,48" },
+        { label: "Título", value: "Ing. en Sistemas · Promedio 8,49" },
         { label: "Idioma", value: "Inglés C1 (Cambridge)" },
         { label: "Especialidad", value: "Backend & Full Stack" },
         { label: "Ubicación", value: "Córdoba, Argentina" },
       ] as AboutHighlightData[],
     },
     experience: {
+      eyebrow: "Trayectoria",
       title: "Experiencia",
       items: [
         {
@@ -133,15 +142,16 @@ export const translations = {
       ] as ExperienceData[],
     },
     education: {
+      eyebrow: "Credenciales",
       title: "Formación",
       subtitle: "Educación universitaria, idiomas y certificaciones técnicas.",
       academicTitle: "Educación",
       items: [
         {
-          degree: "Ingeniería en Sistemas de Información",
+          degree: "Ingeniero en Sistemas de Información",
           institution: "Universidad Tecnológica Nacional (UTN FRC)",
           period: "Marzo de 2021 - Diciembre de 2026",
-          description: "Estudiante de último año de la carrera. Promedio general: 8,48",
+          description: "Graduado · Promedio general: 8,49",
         },
         {
           degree: "Bachiller en Lenguas (Formación Bilingüe)",
@@ -198,6 +208,7 @@ export const translations = {
       ] as LanguageSkillData[],
     },
     skills: {
+      eyebrow: "Stack Técnico",
       title: "Habilidades",
       subtitle: "Tecnologías y herramientas con las que diseño, desarrollo y despliego aplicaciones.",
       categories: [
@@ -216,7 +227,9 @@ export const translations = {
       ] as SkillCategoryData[],
     },
     projects: {
+      eyebrow: "Trabajo Seleccionado",
       title: "Proyectos",
+      diagramHint: "Tocá un nodo para inspeccionar",
       subtitle: "Una selección de soluciones comerciales, proyectos universitarios de ingeniería y desarrollos personales.",
       realClient: "Comercial",
       academicProject: "Académico",
@@ -319,6 +332,7 @@ export const translations = {
       ] as ProjectData[],
     },
     contact: {
+      eyebrow: "Conectemos",
       title: "Contacto",
       subtitle: "¡Hablemos! Estoy disponible para nuevas oportunidades laborales, proyectos freelance o simplemente para conectar.",
       socialCardTitle: "Redes y Ubicación",
@@ -349,7 +363,12 @@ export const translations = {
     },
     hero: {
       greeting: "Facundo Del Boca",
-      role: "Full Stack Developer",
+      role: "Information Systems Engineer",
+      rotatingRoles: [
+        "Full Stack Developer",
+        "Backend Architectures",
+        "APIs & Microservices",
+      ],
       bio: "Specialized in building full-stack web applications, robust APIs, and scalable architectures using Java (Spring Boot), React, and Node.js.",
       viewProjects: "View Projects",
       contactMe: "Contact",
@@ -358,17 +377,21 @@ export const translations = {
       cvTitle: "Download Resume (English)",
     },
     about: {
+      eyebrow: "Profile",
       title: "About Me",
-      p1: "Final-year Information Systems Engineering student at Universidad Tecnológica Nacional (UTN FRC) with advanced English proficiency (C1), currently actively seeking new professional opportunities to contribute value and continue growing as a developer.",
+      p1: "Information Systems Engineer graduated from Universidad Tecnológica Nacional (UTN FRC) with advanced English proficiency (C1), currently actively seeking new professional opportunities to contribute value and continue growing as a developer.",
       p2: "I have experience in backend development and microservices architectures, as well as independent Full Stack projects where I designed custom solutions ranging from database modeling to payment gateway and logistics integrations.",
+      gpaPrefix: "Systems Eng. · GPA ",
+      gpaSuffix: " / 10",
       highlights: [
-        { label: "Degree", value: "UTN FRC · GPA 8.48 / 10" },
+        { label: "Degree", value: "Systems Engineer · GPA 8.49 / 10" },
         { label: "Language", value: "English C1 (Cambridge)" },
         { label: "Focus", value: "Backend & Full Stack" },
         { label: "Location", value: "Córdoba, Argentina" },
       ] as AboutHighlightData[],
     },
     experience: {
+      eyebrow: "Career",
       title: "Experience",
       items: [
         {
@@ -407,15 +430,16 @@ export const translations = {
       ] as ExperienceData[],
     },
     education: {
+      eyebrow: "Credentials",
       title: "Education & Credentials",
       subtitle: "University degree, language proficiency, and technical certifications.",
       academicTitle: "Education",
       items: [
         {
-          degree: "Information Systems Engineering",
+          degree: "Information Systems Engineer",
           institution: "Universidad Tecnológica Nacional (UTN FRC)",
           period: "March 2021 - December 2026",
-          description: "Final-year engineering student. Overall GPA: 8.48 / 10",
+          description: "Graduated · Overall GPA: 8.49 / 10",
         },
         {
           degree: "High School Diploma in Languages (Bilingual Education)",
@@ -472,6 +496,7 @@ export const translations = {
       ] as LanguageSkillData[],
     },
     skills: {
+      eyebrow: "Tech Stack",
       title: "Skills",
       subtitle: "Technologies and tools I use to design, build, and deploy applications.",
       categories: [
@@ -490,7 +515,9 @@ export const translations = {
       ] as SkillCategoryData[],
     },
     projects: {
+      eyebrow: "Selected Work",
       title: "Projects",
+      diagramHint: "Click any node to inspect",
       subtitle: "A curated selection of commercial solutions, engineering university projects, and personal builds.",
       realClient: "Commercial",
       academicProject: "Academic",
@@ -593,6 +620,7 @@ export const translations = {
       ] as ProjectData[],
     },
     contact: {
+      eyebrow: "Get in Touch",
       title: "Contact",
       subtitle: "Let's connect! I am open to new career opportunities, freelance projects, or simply networking.",
       socialCardTitle: "Social & Location",

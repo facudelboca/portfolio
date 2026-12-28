@@ -118,6 +118,11 @@
 
   --animate-fade-in: fade-in 0.2s ease-out;
   --animate-scale-up: scale-up 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-float-y: float-y 6s ease-in-out infinite;
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-fade-up-card: fade-up-card 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pipeline-flow: pipeline-flow 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  --animate-blink: blink 1s step-end infinite;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -126,6 +131,44 @@
   @keyframes scale-up {
     from { transform: scale(0.95); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes fade-up-card {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes pipeline-flow {
+    0% {
+      left: -18%;
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
   }
 }
 
@@ -139,5 +182,14 @@
 
   html {
     scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -10,11 +10,14 @@ const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-facundodelboca.vercel.app"),
-  title: "Facundo Del Boca — Full Stack Developer",
+  title: "Facundo Del Boca — Ingeniero en Sistemas · Full Stack Developer",
   description:
-    "Portfolio de Facundo Del Boca, Desarrollador Full Stack con experiencia en Java (Spring Boot), React, Node.js y arquitecturas escalables.",
+    "Portfolio de Facundo Del Boca, Ingeniero en Sistemas de Información y Desarrollador Full Stack con experiencia en Java (Spring Boot), React, Node.js y arquitecturas escalables.",
   keywords: [
     "Facundo Del Boca",
+    "Ingeniero en Sistemas",
+    "Ingeniero en Sistemas de Información",
+    "Information Systems Engineer",
     "Full Stack Developer",
     "Backend Developer",
     "Java",
@@ -32,23 +35,23 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     url: "https://portfolio-facundodelboca.vercel.app",
     siteName: "Facundo Del Boca — Portfolio",
-    title: "Facundo Del Boca — Full Stack Developer",
+    title: "Facundo Del Boca — Ingeniero en Sistemas · Full Stack Developer",
     description:
-      "Desarrollador Full Stack especializado en Java (Spring Boot), React y Node.js. Proyectos comerciales, universitarios y personales.",
+      "Ingeniero en Sistemas de Información y Desarrollador Full Stack especializado en Java (Spring Boot), React y Node.js.",
     images: [
       {
         url: "/Foto.jpg",
         width: 800,
         height: 800,
-        alt: "Facundo Del Boca — Full Stack Developer",
+        alt: "Facundo Del Boca — Ingeniero en Sistemas y Full Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Facundo Del Boca — Full Stack Developer",
+    title: "Facundo Del Boca — Ingeniero en Sistemas · Full Stack Developer",
     description:
-      "Desarrollador Full Stack especializado en Java (Spring Boot), React y Node.js.",
+      "Ingeniero en Sistemas de Información y Desarrollador Full Stack especializado en Java (Spring Boot), React y Node.js.",
     images: ["/Foto.jpg"],
   },
 }
